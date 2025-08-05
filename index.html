@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDPB AM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    
+    <img class="luz" src="./assets/luz.png"> 
+
+    <nav class="navBar">
+        <img src="./assets/logo.png" class="logo">
+        <div class="hamburger" id="hamburger-menu">
+            <i class="fa fa-bars"></i>
+        </div>
+        <div class="links" id="nav-links">
+            <a href="#home">HOME</a>
+            <a href="#eventos">EVENTOS</a>
+            <a href="#contact">CONTATO</a>
+            <a target="blank" href="https://idpbam.cafinpi.com.br/castelo/Login/LoginPage.aspx">CAFINPI</a>
+        </div> 
+    </nav>
+
+    <div class="fundoPrincipal">
+        <div class="ano">
+            <img id="ano" src="./assets/ano.png">
+        </div>
+    </div>
+    
+    <div id="home">
+        <div class="textos">
+            <p id="title">Seja Bem-Vindo</p>
+            <p id="textoinicio"> Aqui reunimos nossa família e amigos para adorarmos ao único que é digno do nosso louvor.Você pode nos encontrar no Escritório Nacional da</p>
+            <button onclick="window.open('https://www.google.com/maps/dir/-3.094893,-60.0590271/IDPB+-+Rua+Coronel+Miranda+Reis,+48+-+Petr%C3%B3polis,+Manaus+-+AM,+69079-310/@-3.1051559,-60.0706313,13z/data=!3m1!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x926c057b217b265b:0x3bd2d80cb2e30a21!2m2!1d-60.0001533!2d-3.1145091?entry=ttu&g_ep=EgoyMDI1MDczMC4wIKXMDSoASAFQAw%3D%3D');" id="button">LOCALIZAÇÃO</button>
+        </div>
+
+        <div >
+            <img id="imagemPastor" src="./assets/imagemPastor.png">
+        </div>
+        
+        <img id="efeito" src="./assets/efeito.png"> 
+    </div>
+    <div class="eventos" id="eventos">
+        <p id="titleEventos" > EVENTOS</p>
+
+        <div class="scrool">
+
+            <div class="box" >
+
+                <div class="imgContainer">
+                    <img id="imgEventos" src="./assets/confKids.png" alt="Imagem do Evento">
+                    <div class="hover-text">
+                        <h4>CONFERÊCIA KIDS</h4>  
+                        <p>A primeira conferência KIDS na IDPB AM vem aí! Estamos alegres para receber nossas crianças e adorar ao Deus da criação. Faça sua inscrição apertando aqui
+                        </p>
+                    </div>
+                </div>
+
+                <div id="info">
+                    <img id="localLogo" src="./assets/local.png" >
+                    <div id="textos">
+                        <p style="font-weight: 600;"> 20/09/2025, 19h 30 </p>
+                        <p>Auditório Canaã </p>                      
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+
+    <div class="contato">
+        <img id="luz2" src="./assets/luz2.png">
+        <div id="containerLeft" style="width: 360px;">
+
+            
+            <p style="margin-left: 10px; font-size: 16px; width: 320px; color: #7C7C7C ;">Nos acompanhe nas nossas redes sociais. Compartilhamos nossos principais eventos e estamos esperando por você!</p>
+            <div id="redes">
+                <img onclick="window.open('https://www.facebook.com/idpbamazonas/?locale=pt_BR');"  src="./assets/Facebook.png">
+                <img onclick="window.open('https://www.instagram.com/idpbamazonasoficial?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==');" src="./assets/Instagram.png">
+                <img onclick="window.open('https://www.youtube.com/@idpbcastelobranco9294', '_blank');"  style="margin-left: 5px;" src="./assets/YouTube.png">
+            </div>
+        </div>
+
+     
+        <div id="containerRight">
+            <h3>CONTATO</h3>
+            <div id="contact">
+                <div id="contact1">
+                    <p>(92) 9286-6524                     </p>
+                    <p style="margin-top: -10px;">Tesouraria IDPB-AM</p>
+                </div>
+    
+                <div id="contact1"  >
+                    <p>(92) 9394-5383</p>
+                    <p style="margin-top: -10px;">Escritório IDPB-AM</p>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        window.addEventListener('scroll', function () {
+            const scrollTop = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const docHeight = document.body.offsetHeight;
+        
+            const luz = document.getElementById('luz2');
+        
+            if (scrollTop + windowHeight >= docHeight - 50) {
+                luz.style.opacity = '1';
+            } else {
+                luz.style.opacity = '0';
+            }
+        });
+
+        // JavaScript para o menu hambúrguer
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger-menu');
+            const navLinks = document.getElementById('nav-links');
+
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    hamburger.innerHTML = '<i class="fa fa-times"></i>'; // Muda para ícone de X
+                } else {
+                    hamburger.innerHTML = '<i class="fa fa-bars"></i>'; // Volta para ícone de hambúrguer
+                }
+            });
+
+            // Fechar o menu ao clicar em um link (opcional, mas melhora a UX)
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fa fa-bars"></i>';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
